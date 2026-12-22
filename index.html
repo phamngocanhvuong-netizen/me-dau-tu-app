@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mê Đầu Tư – Tín hiệu (xem thử)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mê Đầu Tư">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.row:hover{background:#F9FAFB}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.0),0 0 0 1px #F59E0B}50%{box-shadow:0 0 14px 4px rgba(245,158,11,.55),0 0 0 2px #F59E0B}}
+@keyframes glowG{0%,100%{box-shadow:0 0 0 1px #16A34A}50%{box-shadow:0 0 14px 4px rgba(22,163,74,.5),0 0 0 2px #16A34A}}
+@keyframes glowR{0%,100%{box-shadow:0 0 0 1px #DC2626}50%{box-shadow:0 0 14px 4px rgba(220,38,38,.5),0 0 0 2px #DC2626}}
+@keyframes glowY{0%,100%{box-shadow:0 0 0 1px #EAB308}50%{box-shadow:0 0 14px 4px rgba(234,179,8,.55),0 0 0 2px #EAB308}}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.35}}
+
+html,body{height:100%;background:#F6F7F9;overscroll-behavior:none}
+button{-webkit-tap-highlight-color:transparent;color:inherit}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width:100%;max-width:480px;height:100dvh;margin:0 auto;box-sizing:border-box;background:#F6F7F9;color:#111827;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="padding:calc(18px + env(safe-area-inset-top)) 20px 12px;background:#FFFFFF;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:10px">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}"><img src="logo.png" alt="Logo Mê Đầu Tư" width="40" height="40" style="width:40px;height:40px;border-radius:10px;display:block"></sc-if>
+<h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em">{{title}}</h1>
+</div>
+<button onClick="{{goFeed}}" aria-label="Tín hiệu mới" style="position:relative;width:44px;height:44px;border-radius:22px;border:1px solid #E5E7EB;background:#FFFFFF;display:flex;align-items:center;justify-content:center;{{bellGlow}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span style="position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#F59E0B;color:#111827;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{liveCount}}</span>
+</button>
+</div>
+
+<sc-if value="{{showHome}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 12px;font-size:13px;color:#1E3A8A;line-height:1.45"><b>Bản xem thử.</b> Số liệu chụp lúc 22/12 15:38 (giờ VN), chưa cập nhật tự động. Không phải khuyến nghị đầu tư.</div>
+<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350F;line-height:1.45">Thẻ <b>phát sáng</b> = phương pháp đang có tín hiệu (<b style="color:#15803D">xanh lá = MUA</b>, <b style="color:#B91C1C">đỏ = BÁN</b>, <b style="color:#A16207">vàng = sắp có tín hiệu</b>) (đang chạy hoặc mới trong 24 giờ). Bấm vào mã phát sáng để xem lệnh.</div>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="10">
+<div style="{{m.cardStyle}}">
+<button class="row" onClick="{{m.open}}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:none;padding:0">
+<span style="{{m.badge}}">{{m.code}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="font-size:15px;font-weight:700">{{m.name}}</span>
+<span style="font-size:12px;color:#4B5563">{{m.tf}} · {{m.n}} lệnh · thắng {{m.winTxt}}% · sụt {{m.ddTxt}}R</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end">
+<span style="font-size:16px;font-weight:800;color:#1D4ED8">{{m.totTxt}}R</span>
+<span style="font-size:11px;color:#4B5563">5 năm</span>
+</span>
+</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{m.chips}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.tap}}" style="{{c.style}}"><span style="{{c.dot}}"></span>{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<p style="margin:4px 4px 0;font-size:12px;line-height:1.5;color:#4B5563">Xếp hạng theo lãi chia sụt giảm, backtest 5 năm trên dữ liệu MT5 KVB (12/2021–12/2026; BTC và NAS100 từ 04/2022 do sàn chỉ có dữ liệu M1 từ đó). Kết quả quá khứ không bảo đảm tương lai.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showFeed}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350F;line-height:1.45"><b>2 bước thông báo</b> (phương pháp khung H1):<br>① <b style="background:#FACC15;padding:0 4px;border-radius:4px">Sắp có (vàng)</b> 5 phút trước khi nến đóng: tín hiệu gần đủ điều kiện, ~78% sẽ thành lệnh thật.<br>② <b>Vào lệnh</b> khi nến đóng: lệnh đã điền sẵn SL, TP, khối lượng.<br>Phương pháp khung M15 (M2, M7) chỉ báo ở bước ②.</div>
+<span style="font-size:13px;color:#4B5563;padding:0 4px">Tín hiệu 5 ngày gần nhất · mới nhất trước · cập nhật {{asOf}}</span>
+<sc-for list="{{feed}}" as="s" hint-placeholder-count="6">
+<button class="row" onClick="{{s.tap}}" style="{{s.style}}">
+<span style="{{s.sideBadge}}">{{s.side}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left">
+<span style="font-size:15px;font-weight:700">{{s.symName}} · {{s.code}} {{s.name}}</span>
+<span style="font-size:12px;color:#4B5563">{{s.preTxt}}Vào {{s.t}} · giá {{s.entryTxt}}</span>
+</span>
+<span style="{{s.statusStyle}}">{{s.status}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showMethod}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px">
+<button onClick="{{back}}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 4px;border:none;background:transparent;color:#1D4ED8;font-size:15px;font-weight:600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>10 phương pháp</button>
+<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;align-items:center">
+<span style="{{md.badge}}">{{md.code}}</span>
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:20px;font-weight:800">{{md.name}}</h2><span style="font-size:12px;color:#4B5563">Khung {{md.tf}} · lãi/sụt {{md.rfTxt}}</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{md.rules}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;gap:8px;font-size:13px;line-height:1.45;color:#374151"><span style="flex:none;width:20px;height:20px;border-radius:10px;background:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{r.i}}</span><span>{{r.t}}</span></div>
+</sc-for>
+</div>
+</div>
+<span style="font-size:14px;font-weight:700;padding:0 4px">Các mã đang chạy</span>
+<sc-for list="{{md.pairs}}" as="p" hint-placeholder-count="3">
+<button class="row" onClick="{{p.tap}}" style="{{p.style}}">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left">
+<span style="font-size:15px;font-weight:700">{{p.symName}} <span style="font-size:12px;font-weight:600;color:#4B5563">· RR {{p.rrTxt}}</span></span>
+<span style="font-size:12px;color:#4B5563">{{p.n}} lệnh · thắng {{p.winTxt}}% · sụt {{p.ddTxt}}R · {{p.yrsTxt}}</span>
+<span style="{{p.sigStyle}}">{{p.sigTxt}}</span>
+</span>
+<span style="font-size:16px;font-weight:800;color:#1D4ED8">{{p.totTxt}}R</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showSignal}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px">
+<button onClick="{{back}}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 4px;border:none;background:transparent;color:#1D4ED8;font-size:15px;font-weight:600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Quay lại</button>
+<div style="{{sd.headStyle}}">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:600;opacity:.85">{{sd.code}} · {{sd.name}}</span>
+<span style="font-size:24px;font-weight:800">{{sd.sideTxt}} {{sd.symName}}</span>
+<span style="font-size:12px;opacity:.85">Vào lệnh {{sd.t}} (giờ VN)</span>
+</div>
+<span style="background:rgba(255,255,255,.2);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700">{{sd.status}}</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E5E7EB;padding:4px;border-radius:12px">
+<button onClick="{{tabLenh}}" style="{{tabStyle1}}">Lệnh</button>
+<button onClick="{{tabLyDo}}" style="{{tabStyle2}}">Lý do vào lệnh</button>
+</div>
+<sc-if value="{{tab1}}" hint-placeholder-val="{{true}}">
+<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:6px 16px">
+<sc-for list="{{sd.levels}}" as="l" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #F3F4F6"><span style="font-size:14px;color:#4B5563">{{l.k}}</span><span style="{{l.style}}">{{l.v}}</span></div>
+</sc-for>
+</div>
+<div style="{{sd.confStyle}}">
+<span style="font-size:14px;font-weight:700">{{sd.confTitle}}</span>
+<sc-for list="{{sd.conf}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.tap}}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #FED7AA;border-radius:10px;padding:10px 12px;text-align:left">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="{{c.col}}">{{c.side}} · {{c.code}} {{c.name}}</span><span style="font-size:12px;color:#4B5563">Vào {{c.t}} · {{c.status}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<span style="font-size:12px;line-height:1.45;color:#4B5563">{{sd.confNote}}</span>
+</div>
+</sc-if>
+<sc-if value="{{tab2}}" hint-placeholder-val="{{false}}">
+<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:700">Điều kiện vào lệnh {{sd.code}} (nến {{sd.tf}} đóng {{sd.tsig}})</span>
+<sc-for list="{{sd.why}}" as="w" hint-placeholder-count="4">
+<div style="display:flex;gap:8px;font-size:13px;line-height:1.45;color:#374151"><span style="flex:none;width:20px;height:20px;border-radius:10px;background:#DCFCE7;color:#15803D;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">✓</span><span>{{w.t}}</span></div>
+</sc-for>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:700">Quản lý lệnh</span>
+<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span style="color:#374151">Khoảng SL</span><span style="font-weight:600">{{sd.slInfo}}</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span style="color:#374151">Chốt lời</span><span style="font-weight:600">RR cố định {{sd.rrTxt}} × khoảng SL</span></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showHist}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;color:#4B5563">{{hs.range}} · dữ liệu MT5 KVB</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#4B5563">Lệnh</span><span style="font-size:20px;font-weight:800">{{hs.n}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#4B5563">Thắng</span><span style="font-size:20px;font-weight:800">{{hs.winTxt}}%</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#4B5563">Tổng</span><span style="{{hs.totStyle}}">{{hs.totTxt}}R</span></div>
+</div>
+<span style="font-size:12px;color:#4B5563">Chốt lời {{hs.tp}} · Dừng lỗ {{hs.sl}} · Hết giờ {{hs.tm}} · Đang chạy {{hs.op}}</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{hs.chips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.tap}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{hs.months}}" as="g" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 4px 0"><span style="font-size:14px;font-weight:700">Tháng {{g.label}}</span><span style="font-size:12px;color:#4B5563">{{g.n}} lệnh · {{g.totTxt}}R</span></div>
+<sc-for list="{{g.rows}}" as="s" hint-placeholder-count="4">
+<button class="row" onClick="{{s.tap}}" style="display:flex;align-items:center;gap:12px;width:100%;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:10px 12px">
+<span style="{{s.sideBadge}}">{{s.side}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left">
+<span style="font-size:14px;font-weight:700">{{s.symName}} · {{s.code}} {{s.name}}</span>
+<span style="font-size:12px;color:#4B5563">Vào {{s.t}} · giá {{s.entryTxt}}</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="{{s.resStyle}}">{{s.resTxt}}</span><span style="font-size:11px;color:#4B5563">{{s.status}}</span></span>
+</button>
+</sc-for>
+</sc-for>
+<p style="margin:4px 4px 0;font-size:12px;line-height:1.5;color:#4B5563">Quét lại từng nến đã đóng, không dùng nến sau để quyết định vào lệnh. Vào lệnh ở giá mở nến kế tiếp, sau đó mới theo từng nến M1 để biết chạm SL hay TP (cùng nến chạm cả hai tính SL). Mỗi phương pháp chỉ giữ 1 lệnh một lúc trên mỗi mã. Kết quả quá khứ không bảo đảm tương lai.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showAcc}}"><div style="flex:1;overflow-y:auto;padding:14px 16px"><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:16px;font-size:14px;line-height:1.55;color:#374151">Phần tài khoản (vốn, % rủi ro, chọn phương pháp nhận tín hiệu) chưa có trong bản xem thử. Khối lượng lệnh đang tính theo vốn mẫu 10.000$, rủi ro 0,5% mỗi lệnh.</div></div></sc-if>
+<nav style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #E5E7EB;padding:6px 8px calc(10px + env(safe-area-inset-bottom))">
+<button onClick="{{goHome}}" style="{{nav1}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Phương pháp</button>
+<button onClick="{{goFeed}}" style="{{nav2}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>Tín hiệu</button>
+<button onClick="{{goHist}}" style="{{nav4}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Lịch sử</button>
+<button onClick="{{goAcc}}" style="{{nav3}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Tài khoản</button>
+</nav>
+</div>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
