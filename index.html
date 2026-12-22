@@ -68,7 +68,7 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 </div>
 </div>
 </sc-for>
-<p style="margin:4px 4px 0;font-size:12px;line-height:1.5;color:#4B5563">Xếp hạng theo lãi chia sụt giảm, backtest 5 năm trên dữ liệu MT5 KVB (12/2021–12/2026; BTC và NAS100 từ 04/2022 do sàn chỉ có dữ liệu M1 từ đó). Kết quả quá khứ không bảo đảm tương lai.</p>
+<p style="margin:4px 4px 0;font-size:12px;line-height:1.5;color:#4B5563">Xếp hạng theo lãi chia sụt giảm, backtest 5 năm trên dữ liệu giá lịch sử (12/2021–12/2026; BTC và NAS100 từ 04/2022). Kết quả quá khứ không bảo đảm tương lai.</p>
 </div>
 </sc-if>
 
@@ -172,7 +172,7 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 <sc-if value="{{showHist}}" hint-placeholder-val="{{false}}">
 <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
 <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:12px;color:#4B5563">{{hs.range}} · dữ liệu MT5 KVB</span>
+<span style="font-size:12px;color:#4B5563">{{hs.range}}</span>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#4B5563">Lệnh</span><span style="font-size:20px;font-weight:800">{{hs.n}}</span></div>
 <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#4B5563">Thắng</span><span style="font-size:20px;font-weight:800">{{hs.winTxt}}%</span></div>
