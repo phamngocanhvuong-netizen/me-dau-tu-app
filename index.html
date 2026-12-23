@@ -75,7 +75,7 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 <sc-if value="{{showFeed}}" hint-placeholder-val="{{false}}">
 <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
 <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350F;line-height:1.45"><b>2 bước thông báo</b> (phương pháp khung H1):<br>① <b style="background:#FACC15;padding:0 4px;border-radius:4px">Sắp có (vàng)</b> 5 phút trước khi nến đóng: tín hiệu gần đủ điều kiện, ~78% sẽ thành lệnh thật.<br>② <b>Vào lệnh</b> khi nến đóng: lệnh đã điền sẵn SL, TP, khối lượng.<br>Phương pháp khung M15 (M2, M7) chỉ báo ở bước ②.</div>
-<span style="font-size:13px;color:#4B5563;padding:0 4px">Tín hiệu 5 ngày gần nhất · mới nhất trước · cập nhật {{asOf}}</span>
+<span style="font-size:13px;color:#4B5563;padding:0 4px">Tín hiệu 5 ngày gần nhất · mới nhất trước · dữ liệu lúc {{asOf}}</span>
 <sc-for list="{{feed}}" as="s" hint-placeholder-count="6">
 <button class="row" onClick="{{s.tap}}" style="{{s.style}}">
 <span style="{{s.sideBadge}}">{{s.side}}</span>
@@ -211,6 +211,6 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 </nav>
 </div>
 </template>
-<script src="app.js?v=20261224b"></script>
+<script src="app.js?v=20261224c"></script>
 </body>
 </html>
