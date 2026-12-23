@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mê Đầu Tư – Tín hiệu (xem thử)</title>
+<title>Radar Gold – Tín hiệu (xem thử)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mê Đầu Tư">
+<meta name="apple-mobile-web-app-title" content="Radar Gold">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 
 <div style="padding:calc(18px + env(safe-area-inset-top)) 20px 12px;background:#FFFFFF;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center">
 <div style="display:flex;align-items:center;gap:10px">
-<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}"><img src="logo.png" alt="Logo Mê Đầu Tư" width="40" height="40" style="width:40px;height:40px;border-radius:10px;display:block"></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}"><img src="logo.png?v=2" alt="Logo Radar Gold" width="40" height="40" style="width:40px;height:40px;border-radius:20px;display:block"></sc-if>
 <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em">{{title}}</h1>
 </div>
 <button onClick="{{goFeed}}" aria-label="Tín hiệu mới" style="position:relative;width:44px;height:44px;border-radius:22px;border:1px solid #E5E7EB;background:#FFFFFF;display:flex;align-items:center;justify-content:center;{{bellGlow}}">
@@ -46,7 +46,7 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 
 <sc-if value="{{showHome}}" hint-placeholder-val="{{true}}">
 <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
-<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 12px;font-size:13px;color:#1E3A8A;line-height:1.45"><b>Bản xem thử.</b> Số liệu chụp lúc 22/12 15:38 (giờ VN), chưa cập nhật tự động. Không phải khuyến nghị đầu tư.</div>
+<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 12px;font-size:13px;color:#1E3A8A;line-height:1.45"><b>Bản xem thử.</b> Số liệu chụp lúc 24/12 04:54 (giờ VN), chưa cập nhật tự động. Không phải khuyến nghị đầu tư.</div>
 <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350F;line-height:1.45">Thẻ <b>phát sáng</b> = phương pháp đang có tín hiệu (<b style="color:#15803D">xanh lá = MUA</b>, <b style="color:#B91C1C">đỏ = BÁN</b>, <b style="color:#A16207">vàng = sắp có tín hiệu</b>) (đang chạy hoặc mới trong 24 giờ). Bấm vào mã phát sáng để xem lệnh.</div>
 <sc-for list="{{methods}}" as="m" hint-placeholder-count="10">
 <div style="{{m.cardStyle}}">
@@ -211,6 +211,6 @@ button{-webkit-tap-highlight-color:transparent;color:inherit}
 </nav>
 </div>
 </template>
-<script src="app.js"></script>
+<script src="app.js?v=20261224"></script>
 </body>
 </html>
